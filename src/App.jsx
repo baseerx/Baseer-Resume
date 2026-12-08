@@ -7,6 +7,7 @@ import { About } from "./components/About";
 import { AIEngineering } from "./components/AIEngineering";
 import { Experience } from "./components/Experience";
 import { Flagship } from "./components/Flagship";
+import { Recognition } from "./components/Recognition";
 import { Projects } from "./components/Projects";
 import { Research } from "./components/Research";
 import { Skills } from "./components/Skills";
@@ -58,6 +59,7 @@ export default function App() {
         <AIEngineering />
         <Experience />
         <Flagship />
+        <Recognition />
         <Projects />
         <Research />
         <Skills />

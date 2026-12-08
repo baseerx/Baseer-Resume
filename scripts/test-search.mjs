@@ -59,6 +59,11 @@ const CASES = [
   { q: "does he use PyTorch", kind: "answer", must: /PyTorch/ },
   { q: "is he an AI engineer", kind: "answer", must: /AI|LLM/ },
 
+  // --- recognition ---------------------------------------------------------
+  { q: "what did the CEO commend him for", kind: "answer", section: "recognition", must: /Commendation/ },
+  { q: "tell me about the certificate of commendation", kind: "answer", primary: "recognition", must: /Masood Ahmed/ },
+  { q: "what is the HR portal", kind: "answer", must: /HR Portal/ },
+
   // --- résumé actions ------------------------------------------------------
   { q: "download the resume", kind: "resume" },
   { q: "can I get your CV as a pdf", kind: "resume" },
@@ -114,7 +119,7 @@ if (csv.split("\n").length !== datasets.projects.rows.length + 1) structural.pus
 if (!/"/.test(toCSV(["a"], [{ a: 'x,y "z"' }]))) structural.push("CSV does not quote separators");
 
 // every ranked result must be reachable from a real nav section
-const NAV = new Set(["home", "about", "ai", "experience", "nice", "projects", "research", "skills", "education", "contact"]);
+const NAV = new Set(["home", "about", "ai", "experience", "nice", "recognition", "projects", "research", "skills", "education", "contact"]);
 for (const d of documents) if (!NAV.has(d.section)) structural.push(`document ${d.id} points at unknown section ${d.section}`);
 
 console.log(`\n  Assistant retrieval tests\n`);

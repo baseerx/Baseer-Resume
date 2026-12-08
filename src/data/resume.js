@@ -29,13 +29,13 @@ export const profile = {
   avatar: "./avatar.png",
   available: true,
   summary:
-    "Senior Software Engineer and AI Engineer with 10+ years of full-stack experience and a strong specialization in Artificial Intelligence and applied Data Science, backed by a Master's in Data Science and a Bachelor's in Computer Science. My recent work centers on LLM applications, Agentic AI and multi-agent systems, Retrieval-Augmented Generation (RAG), and machine learning–driven automation taken to production, complemented by solid foundations in data analysis and scalable software engineering alongside foundation models in forecasting. I am keen to build on this experience through doctoral research and contribute meaningfully to advanced work in the field.",
+    "Senior Software Engineer and AI Engineer with 10+ years of full-stack experience and a strong specialization in Artificial Intelligence and applied Data Science, backed by a Master's in Data Science and a Bachelor's in Computer Science. My recent work centers on LLM applications, Agentic AI and multi-agent systems, Retrieval-Augmented Generation (RAG), and machine learning–driven automation taken to production, complemented by solid foundations in data analysis and scalable software engineering alongside foundation models in forecasting. My work at ISMO — the NICE intelligence platform and the Attendance, HR and Internal Recruitment portals — earned a Certificate of Commendation from the Chief Executive Officer. I am keen to build on this experience through doctoral research and contribute meaningfully to advanced work in the field.",
 };
 
 export const stats = [
   { value: 10, suffix: "+", label: "Years of Experience" },
   { value: 14, suffix: "+", label: "Projects Delivered" },
-  { value: 5, suffix: "", label: "Awards & Commendations" },
+  { value: 6, suffix: "", label: "Awards & Commendations" },
   { value: 2, suffix: "", label: "Master's Degrees" },
 ];
 
@@ -73,7 +73,7 @@ export const experience = [
     type: "Full-time",
     current: true,
     blurb:
-      "Building the AI and data platform for Pakistan's independent system and market operator.",
+      "Building the AI and data platform for Pakistan's independent system and market operator — work commended by the CEO in December 2026.",
     points: [
       "Web development using Python backend frameworks plus Express.js APIs, with front ends in Vue.js and React.js styled with Tailwind CSS.",
       "Building fast, production-ready APIs with the Python FastAPI framework.",
@@ -84,6 +84,7 @@ export const experience = [
       "RAG techniques applied to automation workflows using Google ADK and LangChain.",
       "Multi-agent orchestration and agentic RAG with LangGraph and Google ADK, using function calling and MCP for tool integration.",
       "Retrieval pipelines over ChromaDB, FAISS and Qdrant — embeddings, semantic search and hybrid retrieval.",
+      "Developed ISMO's in-house Attendance, HR and Internal Recruitment portals alongside NICE — recognised with a Certificate of Commendation from the Chief Executive Officer.",
       "DevOps on Windows Server using IIS together with Windows services.",
       "Pipelines that automate server build and deployment.",
       "Running and managing Python framework applications as services on Windows servers.",
@@ -220,6 +221,7 @@ export const projects = [
     category: "AI",
     org: "ISMO",
     flagship: true,
+    commended: true,
     description:
       "Flagship agentic AI intelligence platform for Pakistan's power sector — autonomous collection, tagging, sentiment scoring and automated executive briefs. Backed by an ISMO technical confirmation letter.",
     tech: ["Google ADK", "LangChain", "RAG", "Python", "Agentic AI"],
@@ -264,6 +266,29 @@ export const projects = [
       "Full-stack biometric attendance management and reporting solution — device data captured, processed and surfaced through dashboards and reports.",
     tech: ["Full Stack", "Biometric Integration", "REST APIs", "SQL", "Reporting"],
     featured: true,
+    commended: true,
+  },
+  {
+    name: "ISMO HR Portal",
+    url: null,
+    category: "Enterprise",
+    org: "ISMO",
+    description:
+      "In-house human-resources portal built for ISMO, cited in the CEO's Certificate of Commendation.",
+    tech: ["Full Stack", "In-house", "Workflow"],
+    featured: false,
+    commended: true,
+  },
+  {
+    name: "ISMO Internal Recruitment Portal",
+    url: null,
+    category: "Enterprise",
+    org: "ISMO",
+    description:
+      "In-house portal running ISMO's internal recruitment, cited in the CEO's Certificate of Commendation.",
+    tech: ["Full Stack", "In-house", "Workflow"],
+    featured: false,
+    commended: true,
   },
   {
     name: "Artziii",
@@ -495,6 +520,13 @@ export const education = [
 
 export const achievements = [
   {
+    title: "Certificate of Commendation — Chief Executive Officer",
+    year: "2026",
+    issuer: "Independent System & Market Operator (ISMO)",
+    icon: "Trophy",
+    highlight: true,
+  },
+  {
     title: "Employee of the Year Award",
     year: "2020",
     issuer: "National Transmission & Dispatch Company",
@@ -662,6 +694,28 @@ export const research = [
     tags: ["Foundation Models", "Forecasting", "scikit-learn", "Pandas"],
   },
 ];
+
+/**
+ * Certificate of Commendation presented by ISMO's Chief Executive Officer.
+ * Transcribed from the certificate dated 8 December 2026; the scan lives in
+ * public/certificates.
+ */
+export const commendation = {
+  id: "recognition",
+  title: "Certificate of Commendation",
+  presentedBy: "Dr. Masood Ahmed",
+  presentedByRole: "Chief Executive Officer",
+  organisation: "Independent System & Market Operator (ISMO) of Pakistan",
+  date: "December 8, 2026",
+  year: "2026",
+  citation:
+    "In recognition of your exceptional dedication, relentless efforts, and outstanding professional contributions towards the successful development of the NICE Portal and ISMO's in-house applications, including the Attendance, HR and Internal Recruitment Portals. Your remarkable services are acknowledged with the highest appreciation and commendation.",
+  recognisedFor: ["NICE Portal", "Attendance Portal", "HR Portal", "Internal Recruitment Portal"],
+  image: "./certificates/ismo-ceo-commendation.webp",
+  thumb: "./certificates/ismo-ceo-commendation-800.webp",
+  width: 1600,
+  height: 1121,
+};
 
 /**
  * NICE — the flagship agentic AI platform, plus the ISMO Technical Confirmation

@@ -2,6 +2,7 @@ import { BadgeCheck, Mail, MapPin, Phone } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../components/ui/BrandIcons";
 import {
   achievements,
+  commendation,
   education,
   experience,
   flagship,
@@ -71,6 +72,19 @@ export function ResumeDoc() {
 
         <Section title="Flagship Project" note="Agentic AI">
           <Flagship />
+        </Section>
+
+        <Section title="Recognition" note={`CEO Commendation · ${commendation.year}`}>
+          <div className="letter">
+            <div className="letter__head">
+              <p className="letter__title">{commendation.title}</p>
+              <span className="letter__ref">{commendation.date}</span>
+            </div>
+            <p className="letter__meta">
+              {commendation.presentedBy}, {commendation.presentedByRole} — {commendation.organisation}
+            </p>
+            <p className="letter__quote">&ldquo;{commendation.citation}&rdquo;</p>
+          </div>
         </Section>
       </Page>
 

@@ -146,6 +146,7 @@ const B = 0.72;
  * on "what does the letter say".
  */
 const TYPE_AFFINITY = [
+  [/\b(ceo|chief executive|commendation|commended|certificate of commendation)\b/i, "commendation", 8],
   [/\b(letter|endorsement|recommendation|reference|testimonial|quote|confirmw*)\b/i, "letter", 8],
   [/\b(core function|capabilitw*|featurew*)\b/i, "nice-function", 3],
   [/\b(metric|score|index|sentiment)\b/i, "nice-signal", 3],

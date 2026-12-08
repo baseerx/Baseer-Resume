@@ -18,6 +18,7 @@
 import {
   achievements,
   aiEngineering,
+  commendation,
   education,
   experience,
   flagship,
@@ -220,6 +221,30 @@ function aiDocs() {
   ];
 }
 
+function recognitionDocs() {
+  const c = commendation;
+  return [
+    {
+      id: "commendation",
+      type: "commendation",
+      title: `${c.title} — ${c.presentedByRole}, ISMO`,
+      section: "recognition",
+      answer: `${c.title} presented by ${c.presentedBy}, ${c.presentedByRole} of the ${c.organisation}, dated ${c.date}. Citation: "${c.citation}"`,
+      text: [
+        c.title,
+        c.presentedBy,
+        c.presentedByRole,
+        c.organisation,
+        c.date,
+        c.citation,
+        c.recognisedFor.join(" "),
+        "ceo chief executive commendation commended certificate recognition appreciation honour award",
+      ].join(" "),
+      keywords: "ceo commendation commended certificate recognition chief executive appreciation",
+    },
+  ];
+}
+
 function researchDocs() {
   return research.map((r) => ({
     id: `research-${r.title}`,
@@ -313,6 +338,7 @@ export const documents = [
   ...projectDocs(),
   ...flagshipDocs(),
   ...aiDocs(),
+  ...recognitionDocs(),
   ...researchDocs(),
   ...skillDocs(),
   ...educationDocs(),
@@ -428,6 +454,7 @@ export const SECTION_LABELS = {
   experience: "Experience",
   research: "Research",
   nice: "NICE",
+  recognition: "Recognition",
   projects: "Projects",
   skills: "Skills",
   education: "Education",

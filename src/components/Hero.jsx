@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Download, Mail, MapPin, MousePointer2, Phone, Sparkles } from "lucide-react";
+import { ArrowUpRight, Award, Download, Mail, MapPin, MousePointer2, Phone, Sparkles } from "lucide-react";
 import { profile, stats } from "../data/resume";
 import { Counter } from "./ui/Counter";
 import { GithubIcon, LinkedinIcon } from "./ui/BrandIcons";
@@ -76,7 +76,7 @@ export function Hero() {
           {/* ---------------------------------------------------------- text */}
           <div className="order-2 text-center lg:order-1 lg:text-left">
             {profile.available ? (
-              <motion.div {...fade(0)} className="inline-flex">
+              <motion.div {...fade(0)} className="inline-flex flex-wrap justify-center gap-2 lg:justify-start">
                 <span className="chip">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
@@ -84,6 +84,17 @@ export function Hero() {
                   </span>
                   Open to senior AI engineering roles &amp; doctoral research
                 </span>
+                <a
+                  href="#recognition"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById("recognition")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/12 px-3 py-1 text-xs font-semibold text-amber-600 transition-colors hover:bg-amber-400/20 dark:text-amber-300"
+                >
+                  <Award className="h-3.5 w-3.5" strokeWidth={2.2} />
+                  CEO Commendation · ISMO 2026
+                </a>
               </motion.div>
             ) : null}
 

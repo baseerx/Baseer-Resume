@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Lock, Rocket, Sparkles, Star } from "lucide-react";
+import { ArrowUpRight, Award, Lock, Rocket, Sparkles, Star } from "lucide-react";
 import { projects } from "../data/resume";
 import { Section, SectionHeading } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
@@ -26,7 +26,7 @@ export function Projects() {
             {projects.length} projects, <span className="gradient-text">research to production</span>
           </>
         }
-        lead="Agentic AI and RAG systems, deep-learning research, national-scale utility platforms, AI-first products and high-performance marketing sites."
+        lead="Agentic AI and RAG systems, CEO-commended in-house platforms at ISMO, deep-learning research, national-scale utility portals, AI-first products and high-performance marketing sites."
       />
 
       <Reveal className="mb-10 flex justify-center">
@@ -138,6 +138,13 @@ function ProjectCard({ project }) {
           <span className="mt-1.5 inline-flex w-fit items-center gap-1 text-[0.68rem] font-semibold uppercase tracking-wider text-amber-500">
             <Star className="h-3 w-3 fill-current" />
             Featured
+          </span>
+        ) : null}
+
+        {project.commended ? (
+          <span className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-full border border-amber-400/35 bg-amber-400/10 px-2 py-0.5 text-[0.64rem] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-300">
+            <Award className="h-3 w-3" />
+            CEO-commended
           </span>
         ) : null}
 

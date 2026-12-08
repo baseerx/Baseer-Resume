@@ -78,7 +78,9 @@ export function Education() {
             const Icon = ICONS[item.icon] ?? Award;
             return (
               <RevealItem key={`${item.title}-${item.year}`} from="left">
-                <SpotlightCard className="h-full p-5 sheen">
+                <SpotlightCard
+                  className={`h-full p-5 sheen ${item.highlight ? "ring-1 ring-amber-400/45" : ""}`}
+                >
                   <div className="flex items-start justify-between gap-3">
                     <span className="grid h-11 w-11 place-items-center rounded-xl border border-amber-400/28 bg-amber-400/10 text-amber-500 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
                       <Icon className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.9} />
@@ -93,6 +95,14 @@ export function Education() {
                   <p className="mt-1.5 text-[0.78rem] leading-relaxed text-ink-faint">
                     {item.issuer}
                   </p>
+                  {item.highlight ? (
+                    <a
+                      href="#recognition"
+                      className="mt-3 inline-flex items-center gap-1 text-[0.74rem] font-semibold text-amber-600 hover:underline dark:text-amber-300"
+                    >
+                      View certificate →
+                    </a>
+                  ) : null}
                 </SpotlightCard>
               </RevealItem>
             );

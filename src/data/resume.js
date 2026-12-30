@@ -29,7 +29,7 @@ export const profile = {
   avatar: "./avatar.png",
   available: true,
   summary:
-    "Senior Software Engineer and AI Engineer with 10+ years of full-stack experience and a strong specialization in Artificial Intelligence and applied Data Science, backed by a Master's in Data Science and a Bachelor's in Computer Science. My recent work centers on LLM applications, Agentic AI and multi-agent systems, Retrieval-Augmented Generation (RAG), and machine learning–driven automation taken to production, complemented by solid foundations in data analysis and scalable software engineering alongside foundation models in forecasting. My work at ISMO — the NICE intelligence platform and the Attendance, HR and Internal Recruitment portals — earned a Certificate of Commendation from the Chief Executive Officer. I am keen to build on this experience through doctoral research and contribute meaningfully to advanced work in the field.",
+    "Senior Software Engineer and AI Engineer with 10+ years of full-stack experience and a strong specialization in Artificial Intelligence and applied Data Science, backed by an MS in Data Science and an MSc in Computer Science. My recent work centers on LLM applications, Agentic AI and multi-agent systems, Retrieval-Augmented Generation (RAG), and machine learning–driven automation taken to production, complemented by solid foundations in data analysis and scalable software engineering alongside foundation models in forecasting. My work at ISMO — the NICE intelligence platform and the Attendance, HR and Internal Recruitment portals — earned a Certificate of Commendation from the Chief Executive Officer. I am keen to build on this experience through doctoral research and contribute meaningfully to advanced work in the field.",
 };
 
 export const stats = [
@@ -510,7 +510,7 @@ export const education = [
     note: "Thesis-track programme covering machine learning, forecasting with foundation models and knowledge discovery.",
   },
   {
-    degree: "Master in Computer Science",
+    degree: "MSc in Computer Science",
     honour: null,
     institution: "Quaid-e-Azam University, Islamabad",
     period: "September 2017",

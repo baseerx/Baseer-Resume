@@ -288,7 +288,7 @@ function educationDocs() {
       title: e.degree,
       section: "education",
       answer: `${e.degree}${e.honour ? ` (${e.honour})` : ""} — ${[e.institution, e.location].filter(Boolean).join(", ")}, ${e.period}. ${e.note}`,
-      text: [e.degree, e.institution, e.location, e.period, e.note, e.honour, e.inProgress ? "in progress ongoing current studying phd doctorate doctoral" : "completed"]
+      text: [e.degree, /^MSc?\b/.test(e.degree) ? "master masters degree" : "", e.institution, e.location, e.period, e.note, e.honour, e.inProgress ? "in progress ongoing current studying phd doctorate doctoral" : "completed"]
         .filter(Boolean)
         .join(" "),
       keywords: "education degree university qualification study academic masters phd msc bs",

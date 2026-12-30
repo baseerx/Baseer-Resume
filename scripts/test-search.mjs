@@ -62,6 +62,9 @@ const CASES = [
   // --- recognition ---------------------------------------------------------
   { q: "what did the CEO commend him for", kind: "answer", section: "recognition", must: /Commendation/ },
   { q: "tell me about the certificate of commendation", kind: "answer", primary: "recognition", must: /Masood Ahmed/ },
+  { q: "appreciation from NPCC for the Django internal portal", kind: "answer", must: /Muhammad Zakria/ },
+  { q: "appreciation from Asghar Ali Buriro for the training portal", kind: "answer", must: /July 8, 2020/ },
+  { q: "certificate of appreciation 2019", kind: "answer", must: /December 19, 2019/ },
   { q: "what is the HR portal", kind: "answer", must: /HR Portal/ },
 
   // --- résumé actions ------------------------------------------------------

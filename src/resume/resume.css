@@ -65,6 +65,7 @@ body {
   background: #5b6474;
   font-size: 9.4px;
   line-height: 1.5;
+  word-spacing: 0.05em; /* the sans has a narrow space at print sizes */
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
   font-kerning: normal;
@@ -194,6 +195,11 @@ body {
 
 .sec--first {
   margin-top: 14px;
+}
+
+/* pages 2 and 3 open with a section, so the page padding is enough */
+.page__inner > .sec--first:first-child {
+  margin-top: 0;
 }
 
 .sec__head {
@@ -355,7 +361,7 @@ body {
 }
 
 .stack__item {
-  padding: 1.4px 5px;
+  padding: 2.3px 5px 0.5px;
   font-family: var(--mono);
   font-size: 6.9px;
   letter-spacing: 0.015em;
@@ -525,7 +531,7 @@ body {
 
 .projects {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 2.5px 14px;
 }
 
@@ -651,6 +657,14 @@ body {
 .award__issuer {
   font-size: 7.6px;
   color: var(--ink-faint);
+}
+
+.award__detail {
+  display: block;
+  margin-top: 1px;
+  font-size: 7.7px;
+  line-height: 1.4;
+  color: var(--ink-soft);
 }
 
 .award__year {

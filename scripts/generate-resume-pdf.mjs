@@ -171,6 +171,7 @@ async function main() {
     path: OUT,
     format: PAPER,
     printBackground: true,
+    tagged: true,
     preferCSSPageSize: true,
     margin: { top: "0", right: "0", bottom: "0", left: "0" },
   });

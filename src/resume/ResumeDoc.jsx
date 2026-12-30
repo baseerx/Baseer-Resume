@@ -115,7 +115,9 @@ export function ResumeDoc() {
                 <span className="proj__main">
                   <span className="proj__name">{project.name}</span>
                   <span className="proj__meta">
-                    {project.org} · {project.url ? hostOf(project.url) : "Internal system"}
+                    {project.category === "Research"
+                      ? "Research"
+                      : `${project.org} · ${project.url ? hostOf(project.url) : "Internal system"}`}
                   </span>
                 </span>
               </div>
@@ -134,9 +136,7 @@ export function ResumeDoc() {
                 <span className="edu__year">{item.period}</span>
               </div>
               {item.institution ? (
-                <p className="edu__inst">
-                  {[item.institution, item.location].filter(Boolean).join(" — ")}
-                </p>
+                <p className="edu__inst">{item.institution}</p>
               ) : null}
               <p className="edu__note">{item.note}</p>
             </div>
@@ -148,9 +148,12 @@ export function ResumeDoc() {
             <div className="award" key={`${item.title}-${item.year}`}>
               <span>
                 <span className="award__name">{item.title}</span>{" "}
-                <span className="award__issuer">— {item.issuer}</span>
+                <span className="award__issuer">— {item.signatory ?? item.issuer}</span>
+                {item.detail ? (
+                  <span className="award__detail">{item.detail}</span>
+                ) : null}
               </span>
-              <span className="award__year">{item.year}</span>
+              <span className="award__year">{item.date ?? item.year}</span>
             </div>
           ))}
         </Section>

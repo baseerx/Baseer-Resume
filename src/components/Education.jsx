@@ -95,12 +95,17 @@ export function Education() {
                   <p className="mt-1.5 text-[0.78rem] leading-relaxed text-ink-faint">
                     {item.issuer}
                   </p>
-                  {item.highlight ? (
+                  {item.detail ? (
+                    <p className="mt-2 text-pretty text-[0.8rem] leading-relaxed text-ink-soft">
+                      {item.detail}
+                    </p>
+                  ) : null}
+                  {item.anchor ? (
                     <a
-                      href="#recognition"
+                      href={`#${item.anchor}`}
                       className="mt-3 inline-flex items-center gap-1 text-[0.74rem] font-semibold text-amber-600 hover:underline dark:text-amber-300"
                     >
-                      View certificate →
+                      {item.kind === "Letter" ? "View letter →" : "View certificate →"}
                     </a>
                   ) : null}
                 </SpotlightCard>

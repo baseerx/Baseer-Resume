@@ -98,7 +98,7 @@ const SYNONYMS = {
   built: ["project", "developed"],
   nice: ["news", "intelligence", "collection", "exchange", "flagship"],
   ismo: ["independent", "system", "market", "operator"],
-  ntdc: ["national", "transmission", "dispatch"],
+  ntdc: ["national", "transmission", "despatch", "dispatch"],
   letter: ["endorsement", "recommendation", "reference", "confirmation"],
   recommendation: ["letter", "endorsement", "reference"],
   location: ["based", "city", "islamabad"],

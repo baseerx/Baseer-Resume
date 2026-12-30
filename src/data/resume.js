@@ -84,7 +84,7 @@ export const experience = [
       "RAG techniques applied to automation workflows using Google ADK and LangChain.",
       "Multi-agent orchestration and agentic RAG with LangGraph and Google ADK, using function calling and MCP for tool integration.",
       "Retrieval pipelines over ChromaDB, FAISS and Qdrant — embeddings, semantic search and hybrid retrieval.",
-      "Developed ISMO's in-house Attendance, HR and Internal Recruitment portals alongside NICE — recognised with a Certificate of Commendation from the Chief Executive Officer.",
+      "Developed ISMO's in-house Attendance, HR and Internal Recruitment portals alongside NICE — recognised with a Certificate of Commendation from the CEO.",
       "DevOps on Windows Server using IIS together with Windows services.",
       "Pipelines that automate server build and deployment.",
       "Running and managing Python framework applications as services on Windows servers.",
@@ -111,7 +111,7 @@ export const experience = [
   },
   {
     id: "ntdc",
-    company: "National Transmission & Dispatch Company (WAPDA)",
+    company: "National Transmission & Despatch Company (WAPDA)",
     role: "Assistant Director (Sr. Software Developer)",
     period: "February 2019 — February 2025",
     start: "2019-02",
@@ -349,6 +349,7 @@ export const projects = [
       "Training platform with online skill-set exams, real-time results, grading and service records.",
     tech: ["Exams Engine", "Reporting", "MVC"],
     featured: false,
+    appreciated: true,
   },
   {
     name: "NTDC Internal Portal",
@@ -518,44 +519,92 @@ export const education = [
   },
 ];
 
+/**
+ * Appreciation letters and certificate received at NTDC / NPCC, newest first.
+ * Titles, dates, signatories and quotes are transcribed from the documents;
+ * the scans live in public/certificates.
+ */
+export const appreciations = [
+  {
+    id: "npcc-2024",
+    title: "Appreciation for Outstanding Work",
+    kind: "Letter",
+    issuer: "National Power Control Centre (NPCC), NTDC",
+    signatory: "Muhammad Zakria, Chief Engineer (OP), NPCC, NTDC",
+    date: "January 30, 2024",
+    year: "2024",
+    icon: "Award",
+    detail:
+      "Design, development, implementation and operation support of the NPCC Internal Portal using the Django framework.",
+    quote:
+      "Your commitment to excellence has not gone unnoticed, and I wanted to take a moment to acknowledge your outstanding contributions.",
+    image: "./certificates/npcc-appreciation-2024.webp",
+    width: 1200,
+    height: 1360,
+  },
+  {
+    id: "tsg-2020",
+    title: "Letter of Appreciation",
+    kind: "Letter",
+    issuer: "TSG Training Centre, NTDC",
+    signatory: "Engr. Asghar Ali Buriro, Chief Engineer TSG (North), NTDC",
+    date: "July 8, 2020",
+    year: "2020",
+    icon: "BadgeCheck",
+    detail:
+      "Developed the NTDC training portal, covering the online/digital library, online data sharing services, training assignments and quizzes.",
+    quote:
+      "This Portal is first of its kind which gives new horizons/dimensions to the NTDC Training Programs.",
+    image: "./certificates/tsg-appreciation-2020.webp",
+    width: 1200,
+    height: 1130,
+  },
+  {
+    id: "ntdc-2019",
+    title: "Certificate of Appreciation",
+    kind: "Certificate",
+    issuer: "National Transmission & Despatch Company (NTDC)",
+    signatory: "Chief Information System, NTDC",
+    date: "December 19, 2019",
+    year: "2019",
+    icon: "Medal",
+    detail: "Awarded for outstanding performance and dedication.",
+    quote: "In recognition of his outstanding performance and dedication.",
+    image: "./certificates/ntdc-certificate-2019.webp",
+    width: 1600,
+    height: 1130,
+  },
+];
+
+const [npccLetter, tsgLetter, ntdcCertificate] = appreciations;
+
+/** Newest first. `anchor` links an entry to its scan on the page. */
 export const achievements = [
   {
     title: "Certificate of Commendation — Chief Executive Officer",
     year: "2026",
     issuer: "Independent System & Market Operator (ISMO)",
     icon: "Trophy",
+    date: "December 8, 2026",
     highlight: true,
-  },
-  {
-    title: "Employee of the Year Award",
-    year: "2020",
-    issuer: "National Transmission & Dispatch Company",
-    icon: "Trophy",
-  },
-  {
-    title: "Excellent Performance Certificate",
-    year: "2020",
-    issuer: "National Transmission & Dispatch Company",
-    icon: "Medal",
-  },
-  {
-    title: "Appreciation Letter",
-    year: "2021",
-    issuer: "TSG Training Centre",
-    icon: "BadgeCheck",
-  },
-  {
-    title: "Appreciation Letter",
-    year: "2025",
-    issuer: "NPCC",
-    icon: "Award",
+    anchor: "recognition",
   },
   {
     title: "Technical Confirmation & Support Letter — NICE",
     year: "2026",
+    date: "June 29, 2026",
     issuer: "Independent System & Market Operator (ISMO)",
     icon: "BadgeCheck",
   },
+  { ...npccLetter, highlight: true, anchor: npccLetter.id },
+  {
+    title: "Employee of the Year Award",
+    year: "2020",
+    issuer: "National Transmission & Despatch Company",
+    icon: "Trophy",
+  },
+  { ...tsgLetter, highlight: true, anchor: tsgLetter.id },
+  { ...ntdcCertificate, highlight: true, anchor: ntdcCertificate.id },
 ];
 
 export const languages = [
@@ -805,7 +854,7 @@ export const flagship = {
     title: "Technical Confirmation & Support Letter",
     subject: "Mr. Muhammad Baseer Khan's role in the development of NICE",
     reference: "ISMO/2026/Dir.Communications/6581",
-    date: "29 June 2026",
+    date: "June 29, 2026",
     issuer: "Directorate of Communications",
     organisation: "Independent System & Market Operator (ISMO) of Pakistan",
     issuerNote: "Originator of the NICE concept and functional direction",

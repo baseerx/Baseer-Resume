@@ -1,13 +1,14 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Award, CalendarDays, Expand, Landmark, Quote, Trophy } from "lucide-react";
-import { commendation } from "../data/resume";
+import { appreciations, commendation } from "../data/resume";
 import { Section, SectionHeading } from "./ui/Section";
-import { Reveal } from "./ui/Reveal";
+import { Reveal, RevealGroup, RevealItem } from "./ui/Reveal";
 import { SpotlightCard } from "./ui/SpotlightCard";
 
 /**
  * Certificate of Commendation from ISMO's Chief Executive Officer: the scanned
- * certificate beside its citation, quoted verbatim.
+ * certificate beside its citation, quoted verbatim. The NTDC and NPCC
+ * appreciation letters and certificate follow underneath.
  */
 export function Recognition() {
   const reduced = useReducedMotion();
@@ -121,6 +122,66 @@ export function Recognition() {
           </SpotlightCard>
         </Reveal>
       </div>
+
+      <Reveal>
+        <h3 className="mt-16 text-center font-display text-2xl font-bold text-ink">
+          Appreciation from <span className="gradient-text">NTDC &amp; NPCC</span>
+        </h3>
+      </Reveal>
+      <RevealGroup className="mt-8 grid gap-6 lg:grid-cols-3">
+        {appreciations.map((item) => (
+          <RevealItem key={item.id} from="up">
+            <AppreciationCard item={item} />
+          </RevealItem>
+        ))}
+      </RevealGroup>
     </Section>
+  );
+}
+
+function AppreciationCard({ item }) {
+  return (
+    <article id={item.id} className="h-full scroll-mt-24">
+      <SpotlightCard className="flex h-full flex-col overflow-hidden" tilt={false}>
+        <a
+          href={item.image}
+          target="_blank"
+          rel="noreferrer noopener"
+          aria-label={`Open the full ${item.title}, ${item.date}`}
+          className="group/scan relative block aspect-[4/3] overflow-hidden border-b border-amber-400/35 bg-white"
+        >
+          <img
+            src={item.image}
+            width={item.width}
+            height={item.height}
+            loading="lazy"
+            decoding="async"
+            alt={`${item.title} to Muhammad Baseer Khan from ${item.signatory}, dated ${item.date}.`}
+            className="h-full w-full object-cover object-top"
+          />
+          <span className="no-print absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-black/70 px-2.5 py-1 text-[0.7rem] font-semibold text-white">
+            <Expand className="h-3.5 w-3.5" />
+            View full size
+          </span>
+        </a>
+        <div className="flex flex-1 flex-col p-6">
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-300">
+            <CalendarDays className="h-3.5 w-3.5" />
+            {item.date}
+          </p>
+          <h4 className="mt-3 text-[1.05rem] font-semibold leading-snug text-ink">{item.title}</h4>
+          <p className="mt-2 text-pretty text-[0.86rem] leading-relaxed text-ink-soft">
+            {item.detail}
+          </p>
+          <blockquote className="mt-4 border-l-2 border-amber-400/50 pl-3 text-pretty text-[0.84rem] italic leading-relaxed text-ink-soft">
+            &ldquo;{item.quote}&rdquo;
+          </blockquote>
+          <div className="mt-auto pt-5">
+            <p className="text-[0.84rem] font-semibold text-ink">{item.signatory}</p>
+            <p className="text-[0.76rem] text-ink-faint">{item.issuer}</p>
+          </div>
+        </div>
+      </SpotlightCard>
+    </article>
   );
 }

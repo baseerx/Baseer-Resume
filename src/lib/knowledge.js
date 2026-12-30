@@ -298,8 +298,10 @@ function educationDocs() {
       type: "award",
       title: a.title,
       section: "education",
-      answer: `${a.title} — ${a.issuer} (${a.year}).`,
-      text: `${a.title} ${a.issuer} ${a.year}`,
+      answer: a.detail
+        ? `${a.title} — ${a.issuer}, dated ${a.date}. ${a.detail} From ${a.signatory}: "${a.quote}"`
+        : `${a.title} — ${a.issuer} (${a.year}).`,
+      text: [a.title, a.issuer, a.year, a.date, a.detail, a.signatory, a.quote].filter(Boolean).join(" "),
       keywords: `${a.title} ${a.issuer}`,
     })),
     {

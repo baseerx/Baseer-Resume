@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Award, CalendarDays, Expand, Landmark, Quote, Trophy } from "lucide-react";
-import { appreciations, commendation } from "../data/resume";
+import { achievements, appreciations, commendation } from "../data/resume";
 import { Section, SectionHeading } from "./ui/Section";
 import { Reveal, RevealGroup, RevealItem } from "./ui/Reveal";
 import { SpotlightCard } from "./ui/SpotlightCard";
@@ -135,9 +135,38 @@ export function Recognition() {
           </RevealItem>
         ))}
       </RevealGroup>
+
+      {/* every other award on record — the ones without a scan above */}
+      <Reveal>
+        <h3 className="mt-16 text-center font-display text-xl font-bold text-ink">
+          More awards &amp; commendations
+        </h3>
+      </Reveal>
+      <RevealGroup className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {OTHER_AWARDS.map((item) => (
+          <RevealItem key={`${item.title}-${item.year}`} from="up" className="h-full">
+            <div className="card flex h-full items-start gap-4 p-5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-amber-400/28 bg-amber-400/10 text-amber-500">
+                <Award className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.9} />
+              </span>
+              <div className="min-w-0">
+                <p className="font-mono text-[0.7rem] font-semibold text-amber-600 dark:text-amber-300">
+                  {item.year}
+                </p>
+                <h4 className="mt-1 text-[0.95rem] font-semibold leading-snug text-ink">{item.title}</h4>
+                <p className="mt-1 text-[0.78rem] leading-relaxed text-ink-faint">{item.issuer}</p>
+              </div>
+            </div>
+          </RevealItem>
+        ))}
+      </RevealGroup>
     </Section>
   );
 }
+
+/** Awards without a scanned document of their own (the CEO commendation and
+ * the three scanned letters are shown in full above). */
+const OTHER_AWARDS = achievements.filter((a) => !a.image && a.anchor !== "recognition");
 
 function AppreciationCard({ item }) {
   return (

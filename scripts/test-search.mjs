@@ -67,6 +67,12 @@ const CASES = [
   { q: "certificate of appreciation 2019", kind: "answer", must: /December 19, 2019/ },
   { q: "what is the HR portal", kind: "answer", must: /HR Portal/ },
 
+  // --- every award stays on record ----------------------------------------
+  { q: "list all awards and commendations", kind: "table", dataset: "achievements" },
+  { q: "excellent performance certificate", kind: "answer", must: /Excellent Performance Certificate/ },
+  { q: "appreciation letter from TSG Training Centre 2021", kind: "answer", must: /2021/ },
+  { q: "appreciation letter from NPCC 2025", kind: "answer", must: /2025/ },
+
   // --- résumé actions ------------------------------------------------------
   { q: "download the resume", kind: "resume" },
   { q: "can I get your CV as a pdf", kind: "resume" },
@@ -106,6 +112,7 @@ for (const c of CASES) {
 
 // --- structural checks -----------------------------------------------------
 const structural = [];
+if (datasets.achievements.rows.length < 9) structural.push(`only ${datasets.achievements.rows.length} awards — some were dropped`);
 if (documents.length < 40) structural.push(`corpus is only ${documents.length} documents`);
 for (const d of documents) {
   if (!d.answer || !d.section || !d.title) structural.push(`document ${d.id} is missing a field`);

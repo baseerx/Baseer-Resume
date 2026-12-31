@@ -148,12 +148,10 @@ export function ResumeDoc() {
             <div className="award" key={`${item.title}-${item.year}`}>
               <span>
                 <span className="award__name">{item.title}</span>{" "}
-                <span className="award__issuer">— {item.signatory ?? item.issuer}</span>
-                {item.detail ? (
-                  <span className="award__detail">{item.detail}</span>
-                ) : null}
+                <span className="award__issuer">— {item.issuer}</span>
               </span>
-              <span className="award__year">{item.date ?? item.year}</span>
+              {/* year only, so the right-hand column lines up on every row */}
+              <span className="award__year">{item.year}</span>
             </div>
           ))}
         </Section>
@@ -212,9 +210,7 @@ function Masthead() {
       <div className="mast">
         <div>
           <h1 className="mast__name">{profile.name}</h1>
-          <p className="mast__title">
-            {profile.title} · {profile.roles.slice(1).join(" · ")}
-          </p>
+          <p className="mast__title">{profile.headline}</p>
           <p className="mast__tagline">{profile.tagline}</p>
         </div>
         <img className="mast__photo" src={profile.photo} alt="" />

@@ -8,6 +8,8 @@ export const profile = {
   shortName: "Baseer Khan",
   initials: "MBK",
   title: "Sr. Software Engineer",
+  // the one-line positioning printed under the name on the PDF résumé
+  headline: "Senior Software Engineer · AI Engineer · Full-Stack Developer",
   roles: [
     "Sr. Software Engineer",
     "AI Engineer",
@@ -35,7 +37,7 @@ export const profile = {
 export const stats = [
   { value: 10, suffix: "+", label: "Years of Experience" },
   { value: 14, suffix: "+", label: "Projects Delivered" },
-  { value: 6, suffix: "", label: "Awards & Commendations" },
+  { value: 9, suffix: "", label: "Awards & Commendations" },
   { value: 2, suffix: "", label: "Master's Degrees" },
 ];
 
@@ -596,12 +598,30 @@ export const achievements = [
     issuer: "Independent System & Market Operator (ISMO)",
     icon: "BadgeCheck",
   },
+  {
+    title: "Appreciation Letter",
+    year: "2025",
+    issuer: "NPCC",
+    icon: "Award",
+  },
   { ...npccLetter, highlight: true, anchor: npccLetter.id },
+  {
+    title: "Appreciation Letter",
+    year: "2021",
+    issuer: "TSG Training Centre",
+    icon: "BadgeCheck",
+  },
   {
     title: "Employee of the Year Award",
     year: "2020",
     issuer: "National Transmission & Despatch Company",
     icon: "Trophy",
+  },
+  {
+    title: "Excellent Performance Certificate",
+    year: "2020",
+    issuer: "National Transmission & Despatch Company",
+    icon: "Medal",
   },
   { ...tsgLetter, highlight: true, anchor: tsgLetter.id },
   { ...ntdcCertificate, highlight: true, anchor: ntdcCertificate.id },
